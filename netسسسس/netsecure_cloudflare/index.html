@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetSecure</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+    body{background:#f5f7fb;color:#0C1B33}
+    .topbar{background:#0C1B33;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .topbar span{color:rgba(255,255,255,.7);font-size:12px}
+    .navbar{background:#fff;border-bottom:1px solid #e5e7eb;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700}
+    .brand-icon{width:36px;height:36px;background:#185FA5;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff}
+    .nav-cta{background:#185FA5;color:#fff;border:none;padding:10px 18px;border-radius:8px;cursor:pointer}
+    .hero{background:#0C1B33;padding:50px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:center}
+    .hero h1{font-size:32px;color:#fff;line-height:1.35;margin-bottom:14px}
+    .hero p{font-size:15px;color:rgba(255,255,255,.72);line-height:1.8;margin-bottom:22px}
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-white,.btn-outline{padding:10px 18px;border-radius:8px;cursor:pointer;border:none}
+    .btn-white{background:#fff;color:#0C1B33}
+    .btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+    .hero-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px;cursor:pointer}
+    .hero-card h4{color:#fff;margin:8px 0 6px;font-size:14px}
+    .hero-card p{color:rgba(255,255,255,.58);font-size:12px;margin:0}
+    .section{padding:55px 20px}
+    .section-title{font-size:28px;margin-bottom:10px}
+    .section-sub{color:#6b7280;line-height:1.8;max-width:700px}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+    .svc-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px;cursor:pointer}
+    .svc-card h3{font-size:16px;margin-bottom:8px}
+    .svc-card p{font-size:13px;color:#6b7280;line-height:1.7}
+    .footer{background:#0C1B33;color:#fff;padding:26px 20px;text-align:center}
+
+    .chat-fab{position:fixed;bottom:24px;left:24px;width:56px;height:56px;border:none;border-radius:50%;background:#185FA5;color:#fff;cursor:pointer;z-index:9999;font-size:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+    .chat-window{position:fixed;bottom:92px;left:24px;width:min(410px,calc(100vw - 28px));height:620px;max-height:80vh;background:#fff;border:1px solid #e5e7eb;border-radius:18px;display:none;flex-direction:column;overflow:hidden;z-index:9998;box-shadow:0 18px 40px rgba(0,0,0,.16)}
+    .chat-window.open{display:flex}
+    .chat-win-hdr{background:#0C1B33;padding:14px 16px;display:flex;align-items:center;gap:10px;color:#fff}
+    .chat-win-av{width:34px;height:34px;background:#185FA5;border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .chat-win-info strong{display:block;font-size:14px}
+    .chat-win-info span{font-size:11px;color:#95d5b2}
+    .chat-win-close{margin-right:auto;background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+    .chat-tabs{display:flex;background:#f8faff;border-bottom:1px solid #e5e7eb}
+    .ctab{flex:1;padding:12px;border:none;background:none;cursor:pointer;font-weight:700;color:#6b7280}
+    .ctab.active{background:#fff;color:#185FA5;border-bottom:2px solid #185FA5}
+    .chat-msgs{flex:1;overflow-y:auto;padding:14px;background:#f8faff;display:flex;flex-direction:column;gap:10px}
+    .cmsg{display:flex;gap:8px;align-items:flex-start}
+    .cmsg.user{flex-direction:row-reverse}
+    .cav{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}
+    .cav.bot{background:#185FA5;color:#fff}
+    .cav.usr{background:#dbeafe;color:#185FA5}
+    .cbubble{padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.7;max-width:84%;white-space:pre-line}
+    .cmsg.bot .cbubble{background:#fff;border:1px solid #e5e7eb;border-radius:12px 12px 12px 4px}
+    .cmsg.user .cbubble{background:#185FA5;color:#fff;border-radius:12px 12px 4px 12px}
+    .cbubble.safe{background:#F0FDF4;border-color:#86EFAC;color:#14532D}
+    .cbubble.warning{background:#FFFBEB;border-color:#FCD34D;color:#78350F}
+    .cbubble.danger{background:#FEF2F2;border-color:#FCA5A5;color:#7F1D1D}
+    .typing{display:flex;gap:5px;padding:10px 13px;background:#fff;border:1px solid #e5e7eb;border-radius:12px 12px 12px 4px;width:fit-content}
+    .typing span{width:6px;height:6px;background:#aaa;border-radius:50%;animation:bop 1.2s infinite}
+    .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+    @keyframes bop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+    .chat-quick{padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;background:#fff;border-top:1px solid #eef2f7}
+    .qbtn{background:#EBF3FF;border:none;color:#0C447C;font-size:11px;padding:6px 10px;border-radius:20px;cursor:pointer}
+    .chat-inp-row,.url-panel,.file-panel{padding:12px;background:#fff;border-top:1px solid #e5e7eb}
+    .chat-inp-row{display:flex;gap:8px}.chat-inp-row input[type=text],.url-row input{flex:1;padding:10px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:13px}
+    .csend,.url-row button,.scan-btn{border:none;background:#185FA5;color:#fff;border-radius:10px;cursor:pointer}
+    .csend{width:42px;height:42px}.url-row{display:flex;gap:8px}.url-row button,.scan-btn{padding:10px 14px}
+    .file-drop{border:1.5px dashed #CBD5E1;border-radius:10px;padding:18px;text-align:center;background:#f8faff;cursor:pointer}
+    .file-drop input{display:none}.file-name{font-size:12px;color:#185FA5;margin-top:8px}
+    @media (max-width:700px){.hero-cards{grid-template-columns:1fr}.chat-fab{left:16px;bottom:16px}.chat-window{left:14px;bottom:84px;width:calc(100vw - 28px)}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>info@netsecure.sa</span>
+    <span>Network Security Education Platform</span>
+  </div>
+
+  <div class="navbar">
+    <div class="brand"><div class="brand-icon">🛡️</div>NetSecure</div>
+    <button class="nav-cta" onclick="openChat('ask')">Ask AI Now</button>
+  </div>
+
+  <section class="hero">
+    <div>
+      <h1>تعلم أمن الشبكات وافحص الروابط والملفات من نفس الموقع</h1>
+      <p>اسأل عن أي موضوع أمني، افحص رابطًا مشبوهًا، أو ارفع ملفًا لتحليل سريع. كل هذا من واجهة واحدة.</p>
+      <div class="hero-btns">
+        <button class="btn-white" onclick="openChat('ask')">اسأل المساعد</button>
+        <button class="btn-outline" onclick="openChat('url')">فحص رابط</button>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card" onclick="openChat('ask');askQ('ما هو التصيد الاحتيالي وكيف أحمي نفسي؟')">
+        <h4>Security Q&A</h4><p>أسئلة أمنية بالعربي والإنجليزي</p>
+      </div>
+      <div class="hero-card" onclick="openChat('url')">
+        <h4>URL Scanner</h4><p>افحص أي رابط عبر VirusTotal</p>
+      </div>
+      <div class="hero-card" onclick="openChat('file')">
+        <h4>File Scanner</h4><p>ارفع أي ملف لفحصه</p>
+      </div>
+      <div class="hero-card" onclick="openChat('ask');askQ('ما هو جدار الحماية وكيف يعمل؟')">
+        <h4>Threat Education</h4><p>تعلم أساسيات الحماية والتهديدات</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">خدمات الموقع</div>
+    <div class="section-sub">هذه النسخة مجهزة للعمل على Cloudflare Pages مع Functions بحيث يستطيع أي شخص فتح الرابط مباشرة دون تثبيت أي شيء على جهازه.</div>
+    <div class="services-grid">
+      <div class="svc-card" onclick="openChat('ask');askQ('اشرح Firewall وأنواعه')"><h3>المساعد الأمني</h3><p>إجابات مختصرة وواضحة عن مفاهيم أمن الشبكات.</p></div>
+      <div class="svc-card" onclick="openChat('url')"><h3>فحص الروابط</h3><p>إرسال الرابط إلى VirusTotal وإرجاع نتيجة مبسطة.</p></div>
+      <div class="svc-card" onclick="openChat('file')"><h3>فحص الملفات</h3><p>رفع الملف وتحليل سريع مع حكم نهائي واضح.</p></div>
+    </div>
+  </section>
+
+  <div class="footer">All rights reserved © NetSecure 2026</div>
+
+  <button class="chat-fab" onclick="openChat('ask')">💬</button>
+
+  <div class="chat-window" id="chat-win">
+    <div class="chat-win-hdr">
+      <div class="chat-win-av">🛡️</div>
+      <div class="chat-win-info"><strong>NetSecure AI</strong><span>Online — Cloudflare Pages Functions</span></div>
+      <button class="chat-win-close" onclick="closeChat()">×</button>
+    </div>
+
+    <div class="chat-tabs">
+      <button class="ctab active" id="tab-ask" onclick="switchTab('ask')">Security Q&A</button>
+      <button class="ctab" id="tab-url" onclick="switchTab('url')">URL Scan</button>
+      <button class="ctab" id="tab-file" onclick="switchTab('file')">File Scan</button>
+    </div>
+
+    <div class="chat-msgs" id="chat-msgs">
+      <div class="cmsg bot">
+        <div class="cav bot">AI</div>
+        <div class="cbubble">مرحبًا! أنا مساعدك الأمني.
+اسأل سؤالًا، أو افحص رابطًا، أو ارفع ملفًا.</div>
+      </div>
+    </div>
+
+    <div class="chat-quick" id="quick-pills">
+      <button class="qbtn" onclick="askQ('ما هو التصيد الاحتيالي؟')">التصيد</button>
+      <button class="qbtn" onclick="askQ('ما هو جدار الحماية؟')">جدار الحماية</button>
+      <button class="qbtn" onclick="askQ('ما هو هجوم DDoS؟')">DDoS</button>
+      <button class="qbtn" onclick="askQ('كيف أحمي كلمة المرور؟')">كلمة المرور</button>
+    </div>
+
+    <div class="chat-inp-row" id="inp-ask">
+      <input type="text" id="chat-inp" placeholder="اسأل سؤالاً أمنياً..." onkeydown="if(event.key==='Enter')sendAsk()" />
+      <button class="csend" onclick="sendAsk()">➤</button>
+    </div>
+
+    <div class="url-panel" id="inp-url" style="display:none">
+      <div class="url-row">
+        <input type="text" id="url-inp" placeholder="https://example.com" onkeydown="if(event.key==='Enter')sendUrl()" />
+        <button onclick="sendUrl()">فحص الرابط</button>
+      </div>
+    </div>
+
+    <div class="file-panel" id="inp-file" style="display:none">
+      <div class="file-drop" onclick="document.getElementById('file-inp').click()">
+        <input type="file" id="file-inp" onchange="fileSelected(this)" />
+        <p>اختر ملفًا لفحصه</p>
+        <div class="file-name" id="file-name"></div>
+      </div>
+      <button class="scan-btn" onclick="sendFile()" style="width:100%;margin-top:10px">فحص الملف</button>
+    </div>
+  </div>
+
+  <script>
+    let currentTab = 'ask';
+    const chatHist = [];
+
+    function closeChat(){ document.getElementById('chat-win').classList.remove('open'); }
+    function openChat(tab){ document.getElementById('chat-win').classList.add('open'); switchTab(tab || 'ask'); }
+
+    function switchTab(tab){
+      currentTab = tab;
+      document.querySelectorAll('.ctab').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.getElementById('inp-ask').style.display = tab === 'ask' ? 'flex' : 'none';
+      document.getElementById('inp-url').style.display = tab === 'url' ? 'block' : 'none';
+      document.getElementById('inp-file').style.display = tab === 'block' ? 'block' : (tab === 'file' ? 'block' : 'none');
+      document.getElementById('quick-pills').style.display = tab === 'ask' ? 'flex' : 'none';
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function addMsg(role, text, styleClass=''){
+      const msgs = document.getElementById('chat-msgs');
+      const div = document.createElement('div');
+      div.className = 'cmsg ' + role;
+      const avatarClass = role === 'bot' ? 'bot' : 'usr';
+      const avatarText = role === 'bot' ? 'AI' : 'You';
+      div.innerHTML = `<div class="cav ${avatarClass}">${avatarText}</div><div class="cbubble ${styleClass}">${escapeHtml(text).replace(/\n/g,'<br>')}</div>`;
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+      return div;
+    }
+
+    function addTyping(){
+      const msgs = document.getElementById('chat-msgs');
+      const div = document.createElement('div');
+      div.className = 'cmsg bot';
+      div.id = 'typing-ind';
+      div.innerHTML = `<div class="cav bot">AI</div><div class="typing"><span></span><span></span><span></span></div>`;
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    function removeTyping(){ const t = document.getElementById('typing-ind'); if (t) t.remove(); }
+
+    async function askQ(q){ switchTab('ask'); document.getElementById('chat-inp').value = q; await sendAsk(); }
+
+    async function sendAsk(){
+      const inp = document.getElementById('chat-inp');
+      const text = inp.value.trim();
+      if(!text) return;
+      inp.value = '';
+      addMsg('user', text);
+      addTyping();
+      chatHist.push({ role: 'user', content: text });
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, history: chatHist.slice(-6) })
+        });
+        const data = await res.json();
+        removeTyping();
+        if(!res.ok){ addMsg('bot', data.reply || 'حدث خطأ في الشات.', 'danger'); return; }
+        chatHist.push({ role: 'assistant', content: data.reply || '' });
+        addMsg('bot', data.reply || 'لا توجد إجابة.', data.status || '');
+      } catch (e) {
+        removeTyping();
+        addMsg('bot', 'حدث خطأ أثناء الاتصال بالشات.', 'danger');
+      }
+    }
+
+    async function sendUrl(){
+      const inp = document.getElementById('url-inp');
+      const url = inp.value.trim();
+      if(!url || (!url.startsWith('http://') && !url.startsWith('https://'))){
+        addMsg('bot', 'الرجاء إدخال رابط صحيح يبدأ بـ http:// أو https://', 'warning');
+        return;
+      }
+      inp.value = '';
+      addMsg('user', '🔗 ' + url);
+      addTyping();
+      try {
+        const res = await fetch('/api/scan-url', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        const data = await res.json();
+        removeTyping();
+        addMsg('bot', data.reply || 'تعذر فحص الرابط.', data.status || 'warning');
+      } catch (e) {
+        removeTyping();
+        addMsg('bot', 'حدث خطأ أثناء فحص الرابط.', 'danger');
+      }
+    }
+
+    function fileSelected(inp){
+      const name = inp.files[0]?.name || '';
+      document.getElementById('file-name').textContent = name ? 'الملف: ' + name : '';
+    }
+
+    async function sendFile(){
+      const inp = document.getElementById('file-inp');
+      if(!inp.files.length){ addMsg('bot', 'اختر ملفًا أولًا.', 'warning'); return; }
+      const file = inp.files[0];
+      const form = new FormData();
+      form.append('file', file);
+      addMsg('user', '📎 ' + file.name);
+      addTyping();
+      try {
+        const res = await fetch('/api/scan-file', { method: 'POST', body: form });
+        const data = await res.json();
+        removeTyping();
+        addMsg('bot', data.reply || 'تعذر فحص الملف.', data.status || 'warning');
+        inp.value = '';
+        document.getElementById('file-name').textContent = '';
+      } catch (e) {
+        removeTyping();
+        addMsg('bot', 'حدث خطأ أثناء فحص الملف.', 'danger');
+      }
+    }
+  </script>
+</body>
+</html>
